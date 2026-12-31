@@ -1,0 +1,18 @@
+{
+  "name": "fussvolk-launcher",
+  "productName": "FUSSVOLK",
+  "version": "1.1.2",
+  "huelle": 1,
+  "private": true,
+  "type": "module",
+  "main": "quelle/start.ts",
+  "scripts": {
+    "start": "electron .",
+    "paket": "node paket.ts"
+  },
+  "devDependencies": {
+    "@electron/fuses": "^2.1.3",
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.8.3"
+  }
+}

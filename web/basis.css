@@ -1,0 +1,128 @@
+/* Grundlage für alle Seiten, auch für die Schmiede: Farben, Abstände, Schrift und Bausteine. Der Aufbau einer Seite steht in ihrer eigenen Datei. */
+@font-face { font-family: Text; src: url(/schrift/text-400.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: Text; src: url(/schrift/text-700.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: Titel; src: url(/schrift/titel-700.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+
+:root {
+  --grund: #080605; --tief: #040302; --blau: #10304f; --rot: #521008;
+  /* Schrift: Wichtiges hell, Nebensachen gedämpft, Überschriften in altem Gold */
+  --hell: #f3e9d4; --text: #d9cbae; --neben: #b3a486; --gold: #cfa566; --goldhell: #f3d79a;
+  /* Glut steht nur für das, was gerade brennt: heute, gewählt, Stand der Gilde */
+  --glut: #e06a26; --rost: #7a3a1c; --asche: #3a2c22; --linie: #54402a; --knopfrand: #8b6538;
+  --klein: 14px; --normal: 16px;
+  --eng: 8px; --mittel: 16px; --weit: 48px; --rand: clamp(14px, 2.4vw, 40px);
+  --griff: 42px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--grund); }
+body { margin: 0; color: var(--text); font: var(--normal)/1.4 Text, sans-serif; text-transform: uppercase; letter-spacing: .04em; font-variant-numeric: lining-nums tabular-nums; overflow-wrap: break-word; }
+h1, h2 { margin: 0; line-height: 1.2; font-weight: 700; } h1 { font-size: 22px; letter-spacing: .1em; color: var(--hell); }
+h2 { font: 700 21px/1.2 Titel, serif; letter-spacing: 0; text-transform: none; color: var(--gold); }
+p { margin: 0; } ul, ol { list-style: none; margin: 0; padding: 0; } img { max-width: 100%; } strong { color: var(--hell); }
+button, input, select { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+:focus-visible { outline: 3px solid #dfae5e; outline-offset: 3px; }
+.unsichtbar { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.symbol { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; } .symbol .voll { fill: currentColor; stroke: none; }
+
+/* Die Nacht vor der Schlacht wie auf der Einladung: links Blau, rechts Rot, unten Glut und die Heere, davor zieht heller und dunkler Rauch. */
+body { position: relative; isolation: isolate; min-height: 100vh; overflow-x: hidden; }
+body::before, body::after { content: ''; position: fixed; inset: 0; pointer-events: none; }
+body::before { z-index: -2; background: radial-gradient(82% 88% at 50% 44%, #0000 48%, #03020280), url(/bild/heer.webp) 50% 100% / max(1250px, 100vw) auto no-repeat, radial-gradient(52% 30% at 50% 104%, #7a3410a6, #0000), radial-gradient(52% 76% at -4% 46%, #10304fd9, #0000), radial-gradient(52% 76% at 104% 46%, #521008d9, #0000), var(--grund); }
+body::after { z-index: -1; right: -1500px; background: url(/bild/rauch.webp) 0 40% / 1500px 85vh repeat-x; opacity: .17; animation: zieht 110s linear infinite; }
+.rauch { position: fixed; z-index: -1; inset: -10vh -2200px -10vh 0; pointer-events: none; background: #040302; opacity: .62; mask: url(/bild/rauch.webp) 0 20% / 2200px 95vh repeat-x, url(/bild/rauch.webp) 1150px 100% / 2200px 75vh repeat-x; animation: zieht-dunkel 150s linear infinite; }
+@keyframes zieht-dunkel { to { transform: translateX(-2200px); } }
+@keyframes zieht { to { transform: translateX(-1500px); } }
+@media (prefers-reduced-motion: reduce) { body::after, .rauch { animation: none; } }
+
+/* Kopfleiste aller Seiten: kleines Logo, alles in einer Zeile, darunter eine feine Linie von Blau über Eisen nach Rot. */
+.leiste { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--mittel); min-height: 72px; padding: var(--eng) var(--rand); text-shadow: 0 1px 4px #000; }
+.leiste::after { content: ''; position: absolute; inset: auto 0 0; height: 1px; background: linear-gradient(90deg, #1d4a72, var(--linie) 30% 70%, #7a2015); }
+.marke { position: relative; display: block; flex: none; } .marke img { display: block; height: 56px; width: auto; }
+/* Die Flamme im O gibt der Leiste ihr Licht. */
+.marke::after { content: ''; position: absolute; left: 62.5%; top: 47%; width: 40px; height: 40px; translate: -50% -50%; background: radial-gradient(closest-side, #ff8a2e73, #ff5a1026 55%, #0000); mix-blend-mode: screen; pointer-events: none; animation: flackert 3.7s ease-in-out infinite alternate; }
+@keyframes flackert { 0% { opacity: .6; } 30% { opacity: .95; } 45% { opacity: .7; } 75% { opacity: 1; } 100% { opacity: .75; } }
+@media (prefers-reduced-motion: reduce) { .marke::after { animation: none; } }
+@media (max-width: 760px) { .leiste { column-gap: var(--eng); min-height: 60px; } .marke img { height: 44px; } .leiste .knopf { padding: 0 14px; } }
+
+/* Knöpfe: ein auffälliger je Zeile, sonst nur Schrift */
+.knopf { min-height: var(--griff); padding: 0 20px; border: 2px solid var(--knopfrand); background: linear-gradient(#64190f, #2c0807); color: var(--goldhell); font: 700 16px/1 Titel, serif; letter-spacing: 0; text-transform: none; white-space: nowrap; transition: filter .2s; } .knopf:hover { filter: brightness(1.35); }
+a.knopf { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.leicht { display: inline-flex; align-items: center; gap: var(--eng); min-height: var(--griff); padding: 0 6px; font-weight: 700; font-size: var(--klein); white-space: nowrap; transition: color .2s; } .leicht:hover, .leicht[aria-expanded=true] { color: var(--goldhell); }
+
+/* Felder: eine Linie, die beim Schreiben zu glühen beginnt */
+.suche { display: flex; align-items: center; gap: var(--eng); height: var(--griff); border-bottom: 1px solid var(--knopfrand); color: var(--neben); transition: border-color .2s, box-shadow .2s; }
+.suche:focus-within { border-color: var(--glut); box-shadow: 0 12px 14px -12px #ff7a2a99; }
+.suche input { width: 100%; min-width: 0; height: 100%; padding: 0; background: none; border: 0; outline: 0; font-weight: 700; color: var(--hell); } .suche input::placeholder { color: var(--neben); opacity: 1; font-weight: 400; }
+select { appearance: none; height: var(--griff); max-width: 100%; padding: 0 30px 0 0; border: 0; border-bottom: 1px solid var(--knopfrand); border-radius: 0; cursor: pointer; text-overflow: ellipsis; background: linear-gradient(45deg, #0000 50%, var(--gold) 50%) calc(100% - 12px) 55% / 6px 6px no-repeat, linear-gradient(-45deg, #0000 50%, var(--gold) 50%) calc(100% - 6px) 55% / 6px 6px no-repeat; }
+select option { background: #14100d; color: var(--hell); }
+
+/* Eisenrahmen aus den Teilen des Logos. --e ist sein Maß, die Ecken ragen über den Inhalt. */
+.rahmen { --e: .26; position: relative; margin: calc(100px * var(--e)) calc(96px * var(--e)); background: var(--tief); box-shadow: 0 14px 50px 10px #000c; }
+.rahmen::after { content: ''; position: absolute; inset: calc(-120px * var(--e)) calc(-150px * var(--e)); pointer-events: none; border: solid #0000; border-width: calc(280px * var(--e)) calc(438px * var(--e)); border-image: url(/bild/rahmen.webp) 173.6 271.6 / 1 / 0 round; }
+/* Schrift und Felder stehen frei auf dem Hintergrund. Den Rahmen behalten nur Bilder und Videos. */
+.rahmen:not(:has(.wand, .schau)) { background: none; box-shadow: none; text-shadow: 0 1px 3px #000, 0 0 14px #000; } .rahmen:not(:has(.wand, .schau))::before, .rahmen:not(:has(.wand, .schau))::after { display: none; }
+
+/* Kachel: Das Bild füllt sie ganz, die Schrift steht unten im Dunkeln. */
+.kachel { position: relative; isolation: isolate; overflow: hidden; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding: 8px 10px 6px; font-size: var(--klein); line-height: 1.25; letter-spacing: .01em; color: var(--text); text-shadow: 0 1px 2px #000, 0 0 6px #000; }
+.kachel img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; filter: brightness(.88); transition: filter .25s, scale .5s; }
+.kachel::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(#0000 34%, #040302b8 66%, #040302eb); }
+.kachel:hover img { filter: brightness(1.45); scale: 1.04; } .kachel:focus-visible { outline-offset: -4px; z-index: 1; }
+.kachel .name { font-size: 16px; font-weight: 700; color: var(--k, var(--hell)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.k-krieger { --k: #d3ab80; } .k-magier { --k: #3fc7eb; } .k-priester { --k: #fff; } .k-schurke { --k: #fff468; }
+.k-jaeger { --k: #aad372; } .k-druide { --k: #ff8f2e; } .k-hexenmeister { --k: #a5a5f5; }
+
+/* Grabstein: Blöcke und Platte in der Art des Eisenrahmens, mit einer Nische für den Clip. Die Farbe ist gewichen und kehrt erst beim Berühren zurück. */
+.steine .kachel { aspect-ratio: 560 / 760; align-items: center; padding: 0; text-align: center; filter: drop-shadow(0 10px 12px #0009); }
+.steine .kachel::before { z-index: -1; background: url(/bild/stein-0.webp) 0 0 / 100% 100%; } .steine li:nth-child(3n+2) .kachel::before { background-image: url(/bild/stein-1.webp); } .steine li:nth-child(3n) .kachel::before { background-image: url(/bild/stein-2.webp); }
+.steine .kachel img { inset: 7% auto auto 11%; width: 78%; height: 48.5%; border-radius: 50% 50% 0 0 / 56% 56% 0 0; filter: grayscale(.92) brightness(.85) contrast(1.1); } .steine .kachel:hover img { filter: grayscale(.1) brightness(1.3); }
+.steine .kachel::after { content: ''; position: absolute; z-index: -1; inset: 30% 14% 46%; background: radial-gradient(60% 90% at 50% 100%, #ff7a2a80, #0000); opacity: 0; transition: opacity .3s; } .steine .kachel:hover::after, .steine .kachel:focus-visible::after { opacity: 1; }
+/* Eingemeißelt: oben im Schatten der Kante, unten vom Licht getroffen. Die Buchstaben selbst bleiben glatt, sonst sind sie klein nicht zu lesen. */
+.inschrift, .sockel { position: absolute; left: 9%; right: 9%; color: #dcd1bd; text-shadow: 0 -1px 0 #000d, 0 1px 0 #ffffff1f; }
+.inschrift { top: 55.5%; height: 31.5%; display: flex; flex-direction: column; justify-content: center; font-size: 14px; line-height: 1.25; letter-spacing: 0; }
+a.kachel { text-decoration: none; }
+/* Der kleine Rand oben lässt Platz für Umlautpunkte. */
+.kachel .name, .inschrift > span { padding-top: 3px; margin-top: -3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.inschrift .name { color: #ece2cf; }
+.kachel .inschrift .name { margin-bottom: 4px; font: 700 19px/1.15 Titel, serif; letter-spacing: .02em; text-transform: none; }
+.sockel { bottom: 2.4%; height: 8.6%; display: grid; place-items: center; font-size: 13px; font-weight: 700; letter-spacing: .03em; word-spacing: .12em; }
+.abspielen { position: absolute; top: 24%; color: #ddd8ce; filter: drop-shadow(0 1px 4px #000); } .abspielen .symbol { width: 34px; height: 34px; } .kachel:hover .abspielen { color: var(--goldhell); }
+
+.hinweiszeile { padding: 10px var(--rand); background: linear-gradient(90deg, #0000, #6e2a0e 25% 75%, #0000); color: var(--hell); font-weight: 700; text-align: center; }
+dialog { background: #100c0a; color: var(--hell); border: 0; padding: 26px; max-width: min(440px, 92vw); box-shadow: 0 0 0 2px var(--linie), 0 0 0 7px #16120f, 0 0 0 8px #4a4540, 0 0 0 11px #0a0908, 0 0 0 14px #2d2925, 0 0 0 16px #050404; } dialog p { margin-bottom: 18px; } dialog::backdrop { background: #030202d9; }
+.clipfenster { padding: 0; width: min(1100px, 92vw, 132vh); max-width: none; } .clipfenster video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; } .clip-bild { position: relative; overflow: hidden; } .clip-bild .clip-tafel, .clip-bild .clip-ende { margin: 0; position: absolute; pointer-events: none; }
+.clip-tafel { left: 0; bottom: 64px; padding: 10px 60px 10px 20px; background: linear-gradient(90deg, #080605e6 70%, #0000); border-left: 3px solid var(--glut); animation: clip-tafel 4s both; } .clip-tafel strong { display: block; font-size: 22px; } .clip-tafel span { font-size: var(--klein); }
+.clip-ende { inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; background: #080605; font-size: 22px; font-weight: 700; color: var(--goldhell); animation: clip-ende .4s both; } .clip-ende img { width: min(420px, 60%); height: auto; }
+@keyframes clip-tafel { 0%, 100% { opacity: 0; } 8%, 88% { opacity: 1; } } @keyframes clip-ende { from { opacity: 0; } }
+@media (max-width: 700px) { .clip-tafel { bottom: 48px; padding: 6px 40px 6px 12px; } .clip-tafel strong { font-size: 17px; } }
+.clipfenster form { padding: 14px; text-align: center; }
+
+/* Tür zur Schmiede: Logo und eine Tafel im Eisenrahmen, als eigene Seite und als Fenster über der Startseite */
+a.leicht { color: inherit; text-decoration: none; }
+
+.tuer { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--mittel); width: 100%; padding: var(--mittel) var(--rand); }
+.tuer > img { width: min(300px, 70vw); height: auto; }
+.tuer .rahmen { width: min(440px, 100% - 50px); }
+.tafel { display: grid; align-content: start; gap: var(--mittel); padding: 44px clamp(24px, 8vw, 52px) 36px; text-align: center; }
+.tafel form { display: grid; gap: var(--mittel); }
+.tafel form .leicht { justify-content: center; }
+.tafel label { display: grid; text-align: left; font-size: var(--klein); color: var(--neben); }
+.tafel input { width: 100%; height: var(--griff); padding: 0; background: none; border: 0; border-bottom: 1px solid var(--knopfrand); border-radius: 0; outline: 0; font-size: 18px; color: var(--hell); text-transform: none; transition: border-color .2s, box-shadow .2s; }
+.tafel input:focus { border-color: var(--glut); box-shadow: 0 12px 14px -12px #ff7a2a99; }
+.fehler { color: var(--hell); font-weight: 700; border-left: 3px solid var(--glut); padding-left: 12px; text-align: left; }
+.konten { display: grid; justify-items: center; }
+.tuer .rahmen { --e: .26; margin-inline: auto; } .tuer .rahmen::before { display: none; }
+
+/* Anmeldefenster: Dahinter verschwindet die Seite im schwarzen Rauch. Ohne Grafikbeschleunigung wird sie nur dunkel. */
+.nacht { position: fixed; inset: 0; z-index: 50; overflow: hidden; pointer-events: none; transition: background-color .5s; } .nacht.gedaempft { background-color: #060505a0; } .nacht.dunkel { background-color: #060505; }
+.nacht canvas { width: 100%; height: 100%; filter: blur(2.2px); transform: scale(1.012); }
+.anmeldung { width: 100%; max-width: none; height: 100%; max-height: none; padding: 0; background: none; box-shadow: none; overflow: auto; } .anmeldung::backdrop { background: none; } .anmeldung p { margin: 0; }
+.anmeldung { opacity: 0; pointer-events: none; transition: opacity .35s, display .35s allow-discrete, overlay .35s allow-discrete; } .anmeldung[open] { opacity: 1; pointer-events: auto; animation: tritt-vor .6s ease-out; }
+.anmeldung .tafel { transition: opacity .3s; } .anmeldung.geht .tafel { opacity: .25; } @keyframes tritt-vor { from { opacity: 0; transform: scale(.97); } }
+.anmeldung .tuer { min-height: 100%; }
+.leiste .marke { z-index: 51; } /* Das Logo oben links bleibt über dem Rauch stehen. */
+.schliessen { position: absolute; z-index: 2; right: 26px; top: 26px; width: 44px; height: 44px; display: grid; place-items: center; color: var(--neben); transition: color .2s; } .schliessen:hover { color: var(--goldhell); }
+@media (max-width: 480px) { .schliessen { right: 16px; top: 16px; } .tafel .knopf { padding-inline: 8px; font-size: 15px; } }
+@media (prefers-reduced-motion: reduce) { .anmeldung, .anmeldung[open], .anmeldung .tafel { animation: none; transition: none; } }

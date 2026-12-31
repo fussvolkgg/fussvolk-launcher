@@ -1,0 +1,13 @@
+© 2026 FUSSVOLK. Alle Rechte vorbehalten.
+
+Der Quelltext ist zum Lesen und Prüfen veröffentlicht. Eine Erlaubnis, ihn oder die Bilder zu verändern, weiterzuverbreiten oder in anderen Projekten zu verwenden, ist damit nicht verbunden.
+
+Ausgenommen sind die Schriften Alegreya Sans und Cinzel. Für sie gilt die SIL Open Font License 1.1, siehe material/schrift/LIZENZ-alegreya-sans.txt und material/schrift/LIZENZ-cinzel.txt.
+
+---
+
+© 2026 FUSSVOLK. All rights reserved.
+
+This source code is published for reading and review only. No permission is granted to modify, redistribute or reuse it or the images in other projects.
+
+The fonts Alegreya Sans and Cinzel are excluded. They are licensed under the SIL Open Font License 1.1.
